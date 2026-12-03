@@ -1,6 +1,10 @@
 {
   "evidence": "Hand-checked subset of the native GameBalance export: craft_data, craft_obj_data, techs_data and objs_data; Assembly-CSharp 11.0.0.0 / Unity 2020.3.17f1. This is not a complete native catalog.",
   "cases": {
+    "ITEM_LEARN_CREATE_CHEESE_PATTY": {
+      "source": "Patties (Game of Crone); native first character U+0441 CYRILLIC SMALL LETTER ES; cheese x1 + dough x2 yields meal:сheese_patty x6",
+      "grant": {"type": "craft_unlock", "craft_ids": ["\u0441heese_patty"]}
+    },
     "ITEM_LEARN_CREATE_CLEAN_PAPER": {
       "source": "Paper crafting / Paper production; output paper_clean",
       "grant": {"type": "craft_unlock", "craft_ids": ["paper_bad", "paper_from_herb"]}

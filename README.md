@@ -10,6 +10,11 @@ Graveyard Keeper APWorld and the GraveyardKeepelago client.
 - `technologies.json`: native technology IDs, native parents, actual research checks and reward sources;
 - `manifest.json`: the explicit compatibility `data_version`.
 
+Data version 12 corrects the native Cheese Patty craft ID to `сheese_patty`.
+AP network names use Latin letters (accents are allowed); native IDs retain
+their exact game spelling, including Cyrillic letters. Names, IDs and pool
+counts are unchanged. Use matching version-12 consumers and regenerate seeds.
+
 Data version 11 removes the standalone Berserk (Poison) AP item: the native
 Berserk potion has separate damage and poison effects, and only the positive
 damage buff is an AP reward. There are now 487 definitions. This is a pre-release
@@ -31,7 +36,7 @@ The client queues that exact type and spawns four of its monsters during normal
 gameplay. Main icons show the monster; the quality corner shows a skull. Foreign
 game previews retain the AP main icon. There is no general random monster trap
 or compatibility handler for it. This is an unreleased development project;
-The APWorld owns the network item IDs. Both consumers must use version 11.
+The APWorld owns the network item IDs. Both consumers must use version 12.
 There are 487 item definitions; local seeds from earlier data versions must be regenerated.
 
 Technology definitions contain only their actual research locations:
