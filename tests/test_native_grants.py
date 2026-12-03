@@ -16,9 +16,9 @@ class TestNativeGrants(unittest.TestCase):
                              for grant in data["grants"].values()))
 
     def test_corrected_grants_match_their_native_sources(self):
-        evidence = json.loads((validation.ROOT / "tests/fixtures/native_grant_targets.json").read_text())
+        evidence = json.loads((validation.ROOT / "tests/fixtures/native_grant_targets.json").read_text(encoding="utf-8-sig"))
         grants = validation.load_and_validate()["grants"]
-        self.assertEqual(6, len(evidence["cases"]))
+        self.assertEqual(7, len(evidence["cases"]))
         for key, case in evidence["cases"].items():
             with self.subTest(item=key, source=case["source"]):
                 self.assertEqual(case["grant"], grants[key])

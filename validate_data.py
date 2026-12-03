@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -54,6 +55,14 @@ def _string_list(value: Any, context: str) -> None:
     _require(len(value) == len(set(value)), f"{context}: duplicate values")
 
 
+def _network_name(value: Any, context: str) -> None:
+    _string(value, context)
+    for character in value:
+        name = unicodedata.name(character, "")
+        _require("CYRILLIC" not in name and (not character.isalpha() or "LATIN" in name),
+                 f"{context}: AP network names must use Latin letters; found U+{ord(character):04X} {name}")
+
+
 def _validate_grant(value: Any, context: str) -> None:
     _require(isinstance(value, dict), f"{context}: expected an object")
     grant_type = value.get("type")
@@ -100,7 +109,7 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
         common = {"label", "dlc", "classification"}
         allowed = (common, common | {"amount"}, common | {"unlocks", "researches"})
         _require(isinstance(item, dict) and set(item) in allowed, f"{context}: invalid fields")
-        _string(item["label"], f"{context}.label")
+        _network_name(item["label"], f"{context}.label")
         _require(item["label"] not in labels, f"{context}.label: duplicate network name")
         labels.add(item["label"])
         _require(item["dlc"] in DLCS, f"{context}.dlc: unsupported DLC")
@@ -131,7 +140,7 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
         context = f"locations.{key}"
         _require(bool(re.fullmatch(r"LOCATION_[A-Za-z0-9_]+", key)), f"{context}: invalid key")
         _require(isinstance(location, dict) and set(location) == {"label", "parent_region"}, f"{context}: invalid fields")
-        _string(location["label"], f"{context}.label")
+        _network_name(location["label"], f"{context}.label")
         _require(location["label"] not in location_labels, f"{context}.label: duplicate network name")
         location_labels.add(location["label"])
         _string(location["parent_region"], f"{context}.parent_region")
@@ -174,6 +183,8 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
         technology_regions.add(technology["region"])
         _require(technology["dlc"] in DLCS, f"{context}.dlc: unsupported DLC")
         _string_list(technology["locations"], f"{context}.locations")
+        for index, location in enumerate(technology["locations"]):
+            _network_name(location, f"{context}.locations[{index}]")
         expected_checks = 0 if "quest_reward" in technology else 1 if "recipe_item" in technology else 3
         _require(len(technology["locations"]) == expected_checks,
                  f"{context}.locations: expected {expected_checks} research checks")

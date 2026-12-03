@@ -2085,7 +2085,7 @@
   "ITEM_LEARN_CREATE_CHEESE_PATTY": {
     "type": "craft_unlock",
     "craft_ids": [
-      "cheese_patty"
+      "сheese_patty"
     ]
   },
   "ITEM_LEARN_CREATE_CHEESE_PIE": {
