@@ -17,8 +17,9 @@ APWorld repository. They are not a client API.
 The Git submodule commit identifies the exact source snapshot used at build
 time. `manifest.json` serves a different purpose: its integer `data_version` is
 sent in slot data and compared by the client at connection time. Compatible
-edits may keep the current version. Any edit requiring new client or APWorld
-behavior must increment it and update both consumers together.
+edits to documentation and tooling may keep the current version. Every runtime
+JSON change, including corrected native grant targets, must increment it and
+update both consumers together.
 
 ## Recipe classification defaults
 

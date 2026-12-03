@@ -65,6 +65,9 @@ def _validate_grant(value: Any, context: str) -> None:
     for field in ("craft_ids", "work_ids", "perk_ids", "resource_types", "technology_ids"):
         if field in value:
             _string_list(value[field], f"{context}.{field}")
+            if field == "craft_ids":
+                _require(all("," not in craft_id for craft_id in value[field]),
+                         f"{context}.{field}: each entry must identify one native craft, not a comma-separated list")
     if "stages" in value:
         _require(isinstance(value["stages"], list) and value["stages"], f"{context}.stages: expected a non-empty list")
         for index, stage in enumerate(value["stages"]):

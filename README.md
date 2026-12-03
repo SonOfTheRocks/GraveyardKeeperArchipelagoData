@@ -10,7 +10,14 @@ Graveyard Keeper APWorld and the GraveyardKeepelago client.
 - `technologies.json`: native technology IDs, native parents, actual research checks and reward sources;
 - `manifest.json`: the explicit compatibility `data_version`.
 
-Data version 9 contains only the specific `Bats Trap` (grant `trap_id: bats`) and
+Data version 10 corrects six native grant targets: separate clean-paper recipes,
+the beehive, lantern network and water-pump blueprints, the organ-workbench book,
+and Miss Chain's relation ID. Names, classifications, pool counts and network IDs
+are unchanged. Both consumers must pin the same version-10 revision; regenerate
+development seeds from earlier data versions. The client's gameplay gate is a
+separate decision and is not enabled by this data update.
+
+Data version 9 introduced only the specific `Bats Trap` (grant `trap_id: bats`) and
 `Green Slime Trap` (grant `trap_id: green_slimes`), both classified
 `TRAP`. The optional `trap_percentage` replaces filler; relative weights
 in the APWorld's `trap_weights` mapping choose the item during generation.
@@ -18,7 +25,7 @@ The client queues that exact type and spawns four of its monsters during normal
 gameplay. Main icons show the monster; the quality corner shows a skull. Foreign
 game previews retain the AP main icon. There is no general random monster trap
 or compatibility handler for it. This is an unreleased development project;
-The APWorld owns the network item IDs. Both consumers must use version 9.
+The APWorld owns the network item IDs. Both consumers must use version 10.
 There are 488 item definitions; local seeds from earlier data versions must be regenerated.
 
 Technology definitions contain only their actual research locations:

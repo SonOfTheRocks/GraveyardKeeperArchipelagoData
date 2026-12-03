@@ -1,0 +1,33 @@
+"""Regressions against independently checked native targets, not the grant table itself."""
+import json
+import unittest
+from unittest.mock import patch
+
+from . import validation
+
+
+class TestNativeGrants(unittest.TestCase):
+    def test_corrected_grants_match_their_native_sources(self):
+        evidence = json.loads((validation.ROOT / "tests/fixtures/native_grant_targets.json").read_text())
+        grants = validation.load_and_validate()["grants"]
+        self.assertEqual(6, len(evidence["cases"]))
+        for key, case in evidence["cases"].items():
+            with self.subTest(item=key, source=case["source"]):
+                self.assertEqual(case["grant"], grants[key])
+
+    def test_bundled_craft_ids_are_rejected_instead_of_granting_a_nonexistent_recipe(self):
+        original_load = validation._load
+
+        def bundled_paper(path):
+            result = original_load(path)
+            if path.name == "item_grants.json":
+                result["ITEM_LEARN_CREATE_CLEAN_PAPER"]["craft_ids"] = ["paper_bad, paper_from_herb"]
+            return result
+
+        with patch.object(validation, "_load", side_effect=bundled_paper):
+            with self.assertRaisesRegex(validation.DataValidationError, "one native craft"):
+                validation.load_and_validate()
+
+
+if __name__ == "__main__":
+    unittest.main()

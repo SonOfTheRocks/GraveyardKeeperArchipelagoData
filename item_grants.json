@@ -290,7 +290,7 @@
   },
   "ITEM_MISS_CHAIN_HAPPINESS_10": {
     "type": "relation",
-    "npc_id": "npc_mrs_chain",
+    "npc_id": "npc_mrs chain",
     "amount": 10
   },
   "ITEM_EURIC_HAPPINESS_10": {
@@ -1013,7 +1013,7 @@
   "ITEM_BP_BEEHIVE": {
     "type": "craft_unlock",
     "craft_ids": [
-      "beehouse:p:beehouse_place"
+      "beegarden_table:p:beehouse_place"
     ]
   },
   "ITEM_BP_BREWING_STAND": {
@@ -1099,7 +1099,7 @@
   "ITEM_BP_LANTERN_NETWORK": {
     "type": "craft_unlock",
     "craft_ids": [
-      "mining_builddesk:p:lantern_network"
+      "mining_builddesk::lantern_network"
     ]
   },
   "ITEM_BP_PLACE_FOR_LANTERN": {
@@ -1111,7 +1111,7 @@
   "ITEM_BP_WATER_PUMP": {
     "type": "craft_unlock",
     "craft_ids": [
-      "mf_wood_builddesk:p:well_pump_place"
+      "mf_wood_builddesk::well_pump_place"
     ]
   },
   "ITEM_BP_JEWELRY_TABLE": {
@@ -2667,7 +2667,8 @@
   "ITEM_LEARN_CREATE_CLEAN_PAPER": {
     "type": "craft_unlock",
     "craft_ids": [
-      "paper_bad, paper_from_herb"
+      "paper_bad",
+      "paper_from_herb"
     ]
   },
   "ITEM_LEARN_CREATE_STORY": {
@@ -3048,7 +3049,7 @@
   "ITEM_LEARN_CREATE_BOOK_ORGAN_WORKBENCH": {
     "type": "craft_unlock",
     "craft_ids": [
-      "book_souls"
+      "book_hard_souls"
     ]
   },
   "ITEM_LEARN_CREATE_BOOST_FERTILIZER_1_ORGAN_WORKBENCH": {

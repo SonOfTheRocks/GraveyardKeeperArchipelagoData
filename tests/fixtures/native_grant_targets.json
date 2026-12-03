@@ -1,0 +1,29 @@
+{
+  "evidence": "Hand-checked subset of the native GameBalance export: craft_data, craft_obj_data, techs_data and objs_data; Assembly-CSharp 11.0.0.0 / Unity 2020.3.17f1. This is not a complete native catalog.",
+  "cases": {
+    "ITEM_LEARN_CREATE_CLEAN_PAPER": {
+      "source": "Paper crafting / Paper production; output paper_clean",
+      "grant": {"type": "craft_unlock", "craft_ids": ["paper_bad", "paper_from_herb"]}
+    },
+    "ITEM_BP_BEEHIVE": {
+      "source": "The domestication of bees",
+      "grant": {"type": "craft_unlock", "craft_ids": ["beegarden_table:p:beehouse_place"]}
+    },
+    "ITEM_BP_LANTERN_NETWORK": {
+      "source": "Rules of burning",
+      "grant": {"type": "craft_unlock", "craft_ids": ["mining_builddesk::lantern_network"]}
+    },
+    "ITEM_BP_WATER_PUMP": {
+      "source": "Engineer",
+      "grant": {"type": "craft_unlock", "craft_ids": ["mf_wood_builddesk::well_pump_place"]}
+    },
+    "ITEM_LEARN_CREATE_BOOK_ORGAN_WORKBENCH": {
+      "source": "soul_writing_additions",
+      "grant": {"type": "craft_unlock", "craft_ids": ["book_hard_souls"]}
+    },
+    "ITEM_MISS_CHAIN_HAPPINESS_10": {
+      "source": "objs_data: npc_mrs chain, with no npc_alias; WorldGameObject.GetRelation uses the literal object ID",
+      "grant": {"type": "relation", "npc_id": "npc_mrs chain", "amount": 10}
+    }
+  }
+}
