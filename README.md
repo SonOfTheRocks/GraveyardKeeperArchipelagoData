@@ -10,6 +10,12 @@ Graveyard Keeper APWorld and the GraveyardKeepelago client.
 - `technologies.json`: native technology IDs, native parents, actual research checks and reward sources;
 - `manifest.json`: the explicit compatibility `data_version`.
 
+Data version 11 removes the standalone Berserk (Poison) AP item: the native
+Berserk potion has separate damage and poison effects, and only the positive
+damage buff is an AP reward. There are now 487 definitions. This is a pre-release
+cleanup; regenerate development seeds and use matching version-11 consumers.
+The client retains native periodic effects, including Restoring's healing.
+
 Data version 10 corrects six native grant targets: separate clean-paper recipes,
 the beehive, lantern network and water-pump blueprints, the organ-workbench book,
 and Miss Chain's relation ID. Names, classifications, pool counts and network IDs
@@ -25,8 +31,8 @@ The client queues that exact type and spawns four of its monsters during normal
 gameplay. Main icons show the monster; the quality corner shows a skull. Foreign
 game previews retain the AP main icon. There is no general random monster trap
 or compatibility handler for it. This is an unreleased development project;
-The APWorld owns the network item IDs. Both consumers must use version 10.
-There are 488 item definitions; local seeds from earlier data versions must be regenerated.
+The APWorld owns the network item IDs. Both consumers must use version 11.
+There are 487 item definitions; local seeds from earlier data versions must be regenerated.
 
 Technology definitions contain only their actual research locations:
 - Each of the 28 recipe-book technologies (`recipe_item`) defines one check.
