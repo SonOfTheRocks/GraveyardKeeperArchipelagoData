@@ -64,12 +64,6 @@
     ],
     "icon": "b_sword"
   },
-  "ITEM_PBUFF_BERSERK_POISON": {
-    "type": "permanent_buff",
-    "buff_id": "buff_pot_berserk_poison",
-    "resource_types": [],
-    "icon": "b_heart_hyphen"
-  },
   "ITEM_PBUFF_DEEP_SLEEP": {
     "type": "permanent_buff",
     "buff_id": "buff_sleep",

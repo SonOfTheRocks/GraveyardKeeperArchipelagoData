@@ -9,11 +9,6 @@
     "dlc": "BASE_GAME",
     "classification": "USEFUL"
   },
-  "ITEM_PBUFF_BERSERK_POISON": {
-    "label": "Permanent Buff: Berserk (Poison)",
-    "dlc": "BASE_GAME",
-    "classification": "USEFUL"
-  },
   "ITEM_PBUFF_DEEP_SLEEP": {
     "label": "Permanent Buff: Deep Sleep",
     "dlc": "BASE_GAME",
