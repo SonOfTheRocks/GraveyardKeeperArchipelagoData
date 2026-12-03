@@ -10,6 +10,11 @@ Graveyard Keeper APWorld and the GraveyardKeepelago client.
 - `technologies.json`: native technology IDs, native parents, actual research checks and reward sources;
 - `manifest.json`: the explicit compatibility `data_version`.
 
+Data version 13 corrects material-recovery recipes for the wooden grave fence
+and two stone sculptures, and removes five nonexistent secondary recipe tokens.
+Names, IDs, classifications, pool counts and progressive stage counts are unchanged.
+Use matching version-13 consumers and regenerate development seeds.
+
 Data version 12 corrects the native Cheese Patty craft ID to `сheese_patty`.
 AP network names use Latin letters (accents are allowed); native IDs retain
 their exact game spelling, including Cyrillic letters. Names, IDs and pool
@@ -36,7 +41,7 @@ The client queues that exact type and spawns four of its monsters during normal
 gameplay. Main icons show the monster; the quality corner shows a skull. Foreign
 game previews retain the AP main icon. There is no general random monster trap
 or compatibility handler for it. This is an unreleased development project;
-The APWorld owns the network item IDs. Both consumers must use version 12.
+The APWorld owns the network item IDs. Both consumers must use version 13.
 There are 487 item definitions; local seeds from earlier data versions must be regenerated.
 
 Technology definitions contain only their actual research locations:
@@ -82,3 +87,15 @@ python -m unittest discover -s tests -t .
 
 Pull requests compare against their base branch and reject runtime data changes
 that do not increase `data_version`.
+
+Audit exact native targets against local game exports (read-only):
+
+```powershell
+python audit_native_targets.py --game-balance <GameBalance.json> --flow-graphs <FlowGraphExports>
+```
+
+This checks typed grant references, technology/book IDs, trigger targets and
+one-based runtime node IDs against export IDs and answer indices. It accepts
+native object-craft IDs and native technology work tokens. It does not prove
+Unity execution, native side effects or reachability; run both consumer suites
+and the documented in-game checks separately. Native exports are not bundled here.

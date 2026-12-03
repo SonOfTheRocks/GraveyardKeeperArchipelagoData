@@ -7,6 +7,25 @@ from . import validation
 
 
 class TestNativeGrants(unittest.TestCase):
+    def test_material_recovery_uses_the_recipes_for_the_actual_grave_items(self):
+        # Native craft_data.needs: grave_bot_wd_1, grave_top_sculpt_stn_1/_2.
+        grants = validation.load_and_validate()["grants"]
+        self.assertEqual(["grave_bot_wd_1", "@destroy_wd_fence"],
+                         grants["ITEM_LEARN_CREATE_WOODEN_GRAVE_FENCE"]["craft_ids"])
+        stages = grants["ITEM_LEARN_CREATE_PROGRESSIVE_STONE_GRAVE_MARKER"]["stages"]
+        self.assertEqual(12, len(stages))
+        for index, suffix in ((6, "1"), (7, "2")):
+            self.assertEqual([f"grave_top_sculpt_stn_{suffix}", f"@destroy_grave_top_sculpt_stn_{suffix}"], stages[index])
+        for index, suffix in ((10, "4"), (11, "5")):
+            self.assertEqual([f"grave_top_sculpt_stn_{suffix}"], stages[index])
+
+    def test_soul_prayers_do_not_add_nonexistent_secondary_recipes(self):
+        grants = validation.load_and_validate()["grants"]
+        for suffix, native_id in (("REPOSE", "b_grat_points_incr"), ("CONTENTMENT", "b_souls"),
+                                  ("THOROUGH_CLEANSING", "b_sin_shard")):
+            with self.subTest(prayer=suffix):
+                self.assertEqual([native_id], grants[f"ITEM_LEARN_CREATE_PRAY_FOR_SOULS_{suffix}"]["craft_ids"])
+
     def test_berserk_grants_only_the_positive_native_effect(self):
         data = validation.load_and_validate()
         self.assertNotIn("ITEM_PBUFF_BERSERK_POISON", data["items"])
