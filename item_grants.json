@@ -2204,22 +2204,19 @@
   "ITEM_LEARN_CREATE_PRAY_FOR_SOULS_REPOSE": {
     "type": "craft_unlock",
     "craft_ids": [
-      "b_grat_points_incr",
-      "@b_grat_points_incr_2"
+      "b_grat_points_incr"
     ]
   },
   "ITEM_LEARN_CREATE_PRAY_FOR_SOULS_CONTENTMENT": {
     "type": "craft_unlock",
     "craft_ids": [
-      "b_souls",
-      "@b_souls_2"
+      "b_souls"
     ]
   },
   "ITEM_LEARN_CREATE_PRAY_FOR_SOULS_THOROUGH_CLEANSING": {
     "type": "craft_unlock",
     "craft_ids": [
-      "b_sin_shard",
-      "@b_sin_shard_2"
+      "b_sin_shard"
     ]
   },
   "ITEM_LEARN_CREATE_PROGRESSIVE_SHOVEL": {
@@ -2464,11 +2461,11 @@
       ],
       [
         "grave_top_sculpt_stn_1",
-        "@destroy_top_sculpt_stn_1"
+        "@destroy_grave_top_sculpt_stn_1"
       ],
       [
         "grave_top_sculpt_stn_2",
-        "@destroy_top_sculpt_stn_2"
+        "@destroy_grave_top_sculpt_stn_2"
       ],
       [
         "grave_top_womansaver_stn_1"
@@ -2477,12 +2474,10 @@
         "grave_top_highangel_stn_1"
       ],
       [
-        "grave_top_sculpt_stn_4",
-        "@destroy_top_sculpt_stn_4"
+        "grave_top_sculpt_stn_4"
       ],
       [
-        "grave_top_sculpt_stn_5",
-        "@destroy_top_sculpt_stn_5"
+        "grave_top_sculpt_stn_5"
       ]
     ]
   },
@@ -2525,7 +2520,7 @@
     "type": "craft_unlock",
     "craft_ids": [
       "grave_bot_wd_1",
-      "@destroy_grave_bot_wd_1"
+      "@destroy_wd_fence"
     ]
   },
   "ITEM_LEARN_CREATE_PROGRESSIVE_STONE_GRAVE_FENCE": {
