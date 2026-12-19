@@ -176,7 +176,7 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
         context = f"technologies.{game_id}"
         _string(game_id, context)
         _require(isinstance(technology, dict) and {"region", "dlc", "locations", "parents"} <= set(technology) and
-                 set(technology) <= {"region", "dlc", "locations", "parents", "recipe_item", "quest_reward"},
+                 set(technology) <= {"region", "dlc", "locations", "parents", "recipe_item", "quest_reward", "quest_unlock"},
                  f"{context}: invalid fields")
         _string(technology["region"], f"{context}.region")
         _require(technology["region"] not in technology_regions, f"{context}: duplicate research region")
@@ -186,12 +186,16 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
         for index, location in enumerate(technology["locations"]):
             _network_name(location, f"{context}.locations[{index}]")
         expected_checks = 0 if "quest_reward" in technology else 1 if "recipe_item" in technology else 3
-        _require(len(technology["locations"]) == expected_checks,
-                 f"{context}.locations: expected {expected_checks} research checks")
+        if "quest_unlock" in technology:
+            _require(technology["quest_unlock"] is True and len(technology["locations"]) in (1, 3),
+                     f"{context}: expected a direct quest unlock with one or three checks")
+        else:
+            _require(len(technology["locations"]) == expected_checks,
+                     f"{context}.locations: expected {expected_checks} research checks")
         _string_list(technology["parents"], f"{context}.parents")
         _require(set(technology["parents"]) <= set(technologies), f"{context}: unknown parent technology")
         _require(game_id not in technology["parents"], f"{context}: technology cannot be its own parent")
-        _require(not ("recipe_item" in technology and "quest_reward" in technology),
+        _require(len({"recipe_item", "quest_reward", "quest_unlock"} & technology.keys()) <= 1,
                  f"{context}: ambiguous reward source")
         if "recipe_item" in technology:
             _string(technology["recipe_item"], f"{context}.recipe_item")

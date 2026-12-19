@@ -18,19 +18,22 @@ class TestTechnologies(unittest.TestCase):
         self.assertEqual(487, len({location for technology in data["technologies"].values()
                                   for location in technology["locations"]}))
         for game_id, technology in data["technologies"].items():
-            expected = 0 if "quest_reward" in technology else 1 if "recipe_item" in technology else 3
             with self.subTest(technology=game_id):
-                self.assertEqual(expected, len(technology["locations"]))
+                if technology.get("quest_unlock"):
+                    self.assertIn(len(technology["locations"]), (1, 3))
+                else:
+                    expected = 0 if "quest_reward" in technology else 1 if "recipe_item" in technology else 3
+                    self.assertEqual(expected, len(technology["locations"]))
 
     def test_invalid_technology_metadata_is_rejected(self):
         for change in ("missing check", "duplicate check", "unknown dlc", "duplicate region",
-                       "extra book check", "extra quest check"):
+                       "extra book check", "extra quest check", "book with direct quest unlock"):
             with self.subTest(change=change), tempfile.TemporaryDirectory() as temporary:
                 root = Path(temporary) / "data"
                 shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "__pycache__"))
                 technologies = json.loads((root / "technologies.json").read_text(encoding="utf-8"))
                 first = next(key for key, value in technologies.items()
-                             if "recipe_item" not in value and "quest_reward" not in value)
+                             if not {"recipe_item", "quest_reward", "quest_unlock"} & value.keys())
                 second = next(key for key in technologies if key != first)
                 if change == "missing check":
                     technologies[first]["locations"].pop()
@@ -40,6 +43,8 @@ class TestTechnologies(unittest.TestCase):
                     technologies[first]["dlc"] = "UNKNOWN"
                 elif change == "duplicate region":
                     technologies[second]["region"] = technologies[first]["region"]
+                elif change == "book with direct quest unlock":
+                    next(value for value in technologies.values() if "recipe_item" in value)["quest_unlock"] = True
                 else:
                     field = "recipe_item" if change == "extra book check" else "quest_reward"
                     target = next(value for value in technologies.values() if field in value)

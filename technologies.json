@@ -141,7 +141,7 @@
   },
   "tech_bag_alchemy": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/ALCHEMISTS_BAG",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Alchemists Bag - Unlock 1"
     ],
@@ -256,7 +256,7 @@
   },
   "tech_bag_farming": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/FARMERS_BAG",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Farmers Bag - Unlock 1"
     ],
@@ -277,7 +277,7 @@
   },
   "tech_bag_fishing": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/FISHERMANS_BAG",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Fishermans Bag - Unlock 1"
     ],
@@ -286,7 +286,7 @@
   },
   "tech_bag_tools": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/TOOL_BAG",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Tool Bag - Unlock 1"
     ],
@@ -295,7 +295,7 @@
   },
   "tech_bag_universal": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/UNIVERSAL_BAG",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Universal Bag - Unlock 1"
     ],
@@ -304,7 +304,7 @@
   },
   "tech_bag_potions": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/POTION_BAG",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Potion Bag - Unlock 1"
     ],
@@ -313,7 +313,7 @@
   },
   "tech_bag_builder": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/BUILDERS_BAG",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Builders Bag - Unlock 1"
     ],
@@ -322,7 +322,7 @@
   },
   "tech_bag_food": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/FOOD_BAG",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Food Bag - Unlock 1"
     ],
@@ -331,7 +331,7 @@
   },
   "tech_bag_universal_big": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/BIG_UNIVERSAL_BAG",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Big Universal Bag - Unlock 1"
     ],
@@ -598,7 +598,7 @@
   },
   "Advanced gravestones": {
     "region": "REGION_TECH_TREE_THEOLOGY/ADVANCED_GRAVESTONES",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Advanced Gravestones - Unlock 1"
     ],
@@ -631,7 +631,7 @@
   },
   "Advanced gravestones II": {
     "region": "REGION_TECH_TREE_THEOLOGY/ADVANCED_GRAVESTONES_2",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Advanced Gravestones 2 - Unlock 1"
     ],
@@ -640,7 +640,7 @@
   },
   "Stone statues": {
     "region": "REGION_TECH_TREE_THEOLOGY/STONE_STATUES",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Stone Statues - Unlock 1"
     ],
@@ -649,7 +649,7 @@
   },
   "Marble statues": {
     "region": "REGION_TECH_TREE_THEOLOGY/MARBLE_STATUES",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Marble Statues - Unlock 1"
     ],
@@ -658,7 +658,7 @@
   },
   "Marble fences": {
     "region": "REGION_TECH_TREE_THEOLOGY/MARBLE_FENCES",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Marble Fences - Unlock 1"
     ],
@@ -1697,7 +1697,7 @@
     "locations": [
       "Jelly - Unlock 1"
     ],
-    "recipe_item": "recipe_Jelly",
+    "quest_unlock": true,
     "parents": []
   },
   "Bread": {
@@ -1828,7 +1828,7 @@
   },
   "Simple snacks": {
     "region": "REGION_TECH_TREE_COOKERY/SIMPLE_SNACKS",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Simple Snacks - Unlock 1"
     ],
@@ -1846,7 +1846,7 @@
   },
   "Vegetable set": {
     "region": "REGION_TECH_TREE_COOKERY/VEGETABLE_SET",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Vegetable Set - Unlock 1"
     ],
@@ -1855,7 +1855,7 @@
   },
   "Milk processing": {
     "region": "REGION_TECH_TREE_COOKERY/MILK_PROCESSING",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Milk Processing - Unlock 1"
     ],
@@ -1864,7 +1864,7 @@
   },
   "In Lentil We Trust": {
     "region": "REGION_TECH_TREE_COOKERY/IN_LENTIL_WE_TRUST",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "In Lentil We Trust - Unlock 1"
     ],
@@ -1873,7 +1873,7 @@
   },
   "Patties": {
     "region": "REGION_TECH_TREE_COOKERY/PATTIES",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Patties - Unlock 1"
     ],
@@ -1882,7 +1882,7 @@
   },
   "Cheese dishes": {
     "region": "REGION_TECH_TREE_COOKERY/CHEESE_DISHES",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Cheese Dishes - Unlock 1"
     ],
@@ -1891,7 +1891,7 @@
   },
   "Jelly desserts": {
     "region": "REGION_TECH_TREE_COOKERY/JELLY_DESSERTS",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Jelly Desserts - Unlock 1"
     ],
@@ -1900,12 +1900,13 @@
   },
   "Honey cake": {
     "region": "REGION_TECH_TREE_COOKERY/HONEY_CAKE",
-    "dlc": "BASE_GAME",
+    "dlc": "GAME_OF_CRONE",
     "locations": [
       "Honey Cake - Unlock 1",
       "Honey Cake - Unlock 2",
       "Honey Cake - Unlock 3"
     ],
+    "quest_unlock": true,
     "parents": []
   },
   "soul_sins_1": {
