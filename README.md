@@ -48,6 +48,9 @@ Data version 21 records the audited direct quest and alternate research sources.
 Manual research, a book, and a direct quest unlock can award the same three
 checks when the native node has more than one obtainable source. Refugee reward
 triggers retain relation gains that qualify the player for Teodoro's books.
+
+Data version 22 maps Gerry's two village-return checks to the native
+Gathering and Bread unlocks.
 There are 487 item definitions; local seeds from earlier data versions must be regenerated.
 
 Data version 20 renames the Merchant loan acceptance check to
