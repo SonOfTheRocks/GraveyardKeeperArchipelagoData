@@ -41,8 +41,13 @@ The client queues that exact type and spawns four of its monsters during normal
 gameplay. Main icons show the monster; the quality corner shows a skull. Foreign
 game previews retain the AP main icon. There is no general random monster trap
 or compatibility handler for it. This is an unreleased development project;
-The APWorld owns the network item IDs. Both consumers must use version 13.
+The APWorld owns the network item IDs. Both consumers use the data version in
+`manifest.json`.
 There are 487 item definitions; local seeds from earlier data versions must be regenerated.
+
+Data version 20 renames the Merchant loan acceptance check to
+`Merchant Reward - Accept Loan` and marks Garden Beds as directly researched
+by Horadric's garden dialogue. The loan check keeps the same in-game trigger.
 
 Data version 19 defines three research checks for each of the 184 technology
 nodes and retires the five standalone scroll-use checks. Manual research, recipe
