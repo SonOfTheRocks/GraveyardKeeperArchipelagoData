@@ -1261,6 +1261,18 @@
       "answer_index": 2
     }
   ],
+  "LOCATION_GERRY_REWARD_COME_BACK_FROM_THE_VILLAGE_1": [
+    {
+      "type": "technology_reward",
+      "technology_id": "Gathering"
+    }
+  ],
+  "LOCATION_GERRY_REWARD_COME_BACK_FROM_THE_VILLAGE_2": [
+    {
+      "type": "technology_reward",
+      "technology_id": "Bread"
+    }
+  ],
   "LOCATION_GERRY_REWARD_GIVE_BEER": [
     {
       "type": "flow_relation_reward",
