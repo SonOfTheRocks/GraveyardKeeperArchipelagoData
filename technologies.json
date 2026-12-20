@@ -875,7 +875,8 @@
       "Garden Beds - Unlock 2",
       "Garden Beds - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Gathering": {
     "region": "REGION_TECH_TREE_FARMING_AND_NATURE/GATHERING",

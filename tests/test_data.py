@@ -63,6 +63,16 @@ class TestSharedData(unittest.TestCase):
         self.assertTrue(all(trigger["type"] == "craft_completion_reward" for trigger in flesh))
         self.assertEqual("craft_unlock_reward", donkey[0]["type"])
 
+    def test_merchant_loan_name_keeps_the_existing_answer_trigger(self):
+        data = load_and_validate()
+        key = "LOCATION_MERCHANT_REWARD_ACCEPT_LOAN"
+        self.assertEqual("Merchant Reward - Accept Loan", data["locations"][key]["label"])
+        self.assertEqual(
+            [{"type": "flow_quest_reward", "graph": "npc_merchant", "node_id": "231",
+              "runtime_node_id": 72, "answer_index": 0}],
+            data["triggers"][key],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
