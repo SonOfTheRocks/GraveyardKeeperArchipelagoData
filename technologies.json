@@ -18,7 +18,8 @@
       "The Beginning of Alchemy - Unlock 2",
       "The Beginning of Alchemy - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Hardspares": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/HARDSPARES",
@@ -151,8 +152,8 @@
       "Alchemists Bag - Unlock 2",
       "Alchemists Bag - Unlock 3"
     ],
-    "recipe_item": "recipe_bag_alchemy",
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Anatomy 2": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/ANATOMY_2",
@@ -222,7 +223,8 @@
     ],
     "parents": [
       "Anatomy 2"
-    ]
+    ],
+    "quest_unlock": true
   },
   "Zombie logistic": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/ZOMBIE_LOGISTICS",
@@ -269,7 +271,8 @@
       "Farmers Bag - Unlock 3"
     ],
     "recipe_item": "recipe_bag_farming",
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Tech_cultist": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/CULTIST",
@@ -292,7 +295,8 @@
       "Fishermans Bag - Unlock 3"
     ],
     "recipe_item": "recipe_bag_fishing",
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "tech_bag_tools": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/TOOL_BAG",
@@ -368,7 +372,8 @@
       "Faith - Unlock 2",
       "Faith - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Grave plate": {
     "region": "REGION_TECH_TREE_THEOLOGY/HUMBLE_MARKER",
@@ -631,7 +636,8 @@
       "Advanced Gravestones - Unlock 3"
     ],
     "recipe_item": "recipe_advanced_gravestones",
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Carved marble gravestones": {
     "region": "REGION_TECH_TREE_THEOLOGY/CARVED_MARBLE_GRAVESTONES",
@@ -666,7 +672,8 @@
       "Advanced Gravestones 2 - Unlock 3"
     ],
     "recipe_item": "recipe_advanced_gravestones_2",
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Stone statues": {
     "region": "REGION_TECH_TREE_THEOLOGY/STONE_STATUES",
@@ -709,7 +716,8 @@
       "Research - Unlock 2",
       "Research - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Journalist": {
     "region": "REGION_TECH_TREE_BOOK_WRITING/JOURNALIST",
@@ -721,7 +729,9 @@
     ],
     "parents": [
       "Research"
-    ]
+    ],
+    "quest_unlock": true,
+    "manual_research": true
   },
   "Writing": {
     "region": "REGION_TECH_TREE_BOOK_WRITING/WRITING",
@@ -886,7 +896,8 @@
       "Gathering - Unlock 2",
       "Gathering - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Improvement": {
     "region": "REGION_TECH_TREE_FARMING_AND_NATURE/IMPROVEMENT",
@@ -1401,7 +1412,8 @@
       "The Concept of Wood - Unlock 2",
       "The Concept of Wood - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "The idea of the stone": {
     "region": "REGION_TECH_TREE_BUILDING/THE_CONCEPT_OF_STONE",
@@ -1411,7 +1423,8 @@
       "The Concept of Stone - Unlock 2",
       "The Concept of Stone - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "The idea of the earth": {
     "region": "REGION_TECH_TREE_BUILDING/THE_CONCEPT_OF_DIRT",
@@ -1421,7 +1434,8 @@
       "The Concept of Dirt - Unlock 2",
       "The Concept of Dirt - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Saw": {
     "region": "REGION_TECH_TREE_BUILDING/SAWING",
@@ -1732,7 +1746,8 @@
       "Vegetable Dishes - Unlock 2",
       "Vegetable Dishes - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Jelly": {
     "region": "REGION_TECH_TREE_COOKERY/JELLY",
@@ -1753,7 +1768,8 @@
       "Bread - Unlock 2",
       "Bread - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Fish": {
     "region": "REGION_TECH_TREE_COOKERY/FISH_DISHES",
@@ -1763,7 +1779,8 @@
       "Fish Dishes - Unlock 2",
       "Fish Dishes - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Sweet baking": {
     "region": "REGION_TECH_TREE_COOKERY/PASTRIES",
@@ -1784,7 +1801,8 @@
       "Soups - Unlock 2",
       "Soups - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "French cuisine": {
     "region": "REGION_TECH_TREE_COOKERY/EGG_DISHES",
@@ -1794,7 +1812,8 @@
       "Egg Dishes - Unlock 2",
       "Egg Dishes - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Italian kitchen": {
     "region": "REGION_TECH_TREE_COOKERY/GOOD_CARBS",
@@ -1804,7 +1823,8 @@
       "Good Carbs - Unlock 2",
       "Good Carbs - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Fish shish kebab": {
     "region": "REGION_TECH_TREE_COOKERY/KEBAB",
@@ -1814,7 +1834,8 @@
       "Kebab - Unlock 2",
       "Kebab - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Pies": {
     "region": "REGION_TECH_TREE_COOKERY/PIES",
@@ -1846,7 +1867,8 @@
       "Meat Fiesta - Unlock 2",
       "Meat Fiesta - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "For beer": {
     "region": "REGION_TECH_TREE_COOKERY/BEER_SNACKS",
@@ -1856,7 +1878,8 @@
       "Beer Snacks - Unlock 2",
       "Beer Snacks - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Fish delicous": {
     "region": "REGION_TECH_TREE_COOKERY/FISH_DELICACIES",
@@ -1877,7 +1900,8 @@
       "Cake - Unlock 2",
       "Cake - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Simple snacks": {
     "region": "REGION_TECH_TREE_COOKERY/SIMPLE_SNACKS",
@@ -1910,7 +1934,8 @@
       "Vegetable Set - Unlock 3"
     ],
     "recipe_item": "recipe_vegetable_set",
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Milk processing": {
     "region": "REGION_TECH_TREE_COOKERY/MILK_PROCESSING",
@@ -1921,7 +1946,8 @@
       "Milk Processing - Unlock 3"
     ],
     "recipe_item": "recipe_milk_processing",
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "In Lentil We Trust": {
     "region": "REGION_TECH_TREE_COOKERY/IN_LENTIL_WE_TRUST",
@@ -1932,7 +1958,8 @@
       "In Lentil We Trust - Unlock 3"
     ],
     "recipe_item": "recipe_in_lentil_we_trust",
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "Patties": {
     "region": "REGION_TECH_TREE_COOKERY/PATTIES",
@@ -1986,7 +2013,8 @@
       "Beginner Healer - Unlock 2",
       "Beginner Healer - Unlock 3"
     ],
-    "parents": []
+    "parents": [],
+    "quest_unlock": true
   },
   "soul_sins_2": {
     "region": "REGION_TECH_TREE_SPIRITUALISM/HEALER_ENTHUSIAST",

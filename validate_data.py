@@ -20,7 +20,7 @@ GRANT_FIELDS = {
 }
 TRIGGER_FIELDS = {
     "flow_quest_reward": ({"graph", "node_id", "runtime_node_id"}, {"answer_index"}),
-    "flow_relation_reward": ({"graph", "node_id", "runtime_node_id"}, {"answer_index"}),
+    "flow_relation_reward": ({"graph", "node_id", "runtime_node_id"}, {"answer_index", "preserve_vanilla"}),
     "craft_completion_reward": ({"craft_id"}, set()),
     "craft_unlock_reward": ({"craft_id"}, set()),
     "technology_reward": ({"technology_id"}, set()),
@@ -163,6 +163,8 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
                          f"{context}.runtime_node_id: expected a positive integer")
             if "answer_index" in trigger:
                 _require(isinstance(trigger["answer_index"], int) and trigger["answer_index"] >= 0, f"{context}.answer_index: expected a non-negative integer")
+            if "preserve_vanilla" in trigger:
+                _require(trigger["preserve_vanilla"] is True, f"{context}.preserve_vanilla: expected true")
             serialized = json.dumps(trigger, sort_keys=True, separators=(",", ":"))
             _require(serialized not in seen, f"{context}: duplicate trigger")
             seen.add(serialized)
@@ -176,7 +178,8 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
         context = f"technologies.{game_id}"
         _string(game_id, context)
         _require(isinstance(technology, dict) and {"region", "dlc", "locations", "parents"} <= set(technology) and
-                 set(technology) <= {"region", "dlc", "locations", "parents", "recipe_item", "quest_reward", "quest_unlock"},
+                 set(technology) <= {"region", "dlc", "locations", "parents", "recipe_item", "quest_reward",
+                                     "quest_unlock", "manual_research"},
                  f"{context}: invalid fields")
         _string(technology["region"], f"{context}.region")
         _require(technology["region"] not in technology_regions, f"{context}: duplicate research region")
@@ -191,8 +194,12 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
         _string_list(technology["parents"], f"{context}.parents")
         _require(set(technology["parents"]) <= set(technologies), f"{context}: unknown parent technology")
         _require(game_id not in technology["parents"], f"{context}: technology cannot be its own parent")
-        _require(len({"recipe_item", "quest_reward", "quest_unlock"} & technology.keys()) <= 1,
-                 f"{context}: ambiguous reward source")
+        _require("quest_reward" not in technology or not {"recipe_item", "quest_unlock"} & technology.keys(),
+                 f"{context}: a quest reward must define the only research source")
+        if "manual_research" in technology:
+            _require(technology["manual_research"] is True and "quest_unlock" in technology
+                     and "recipe_item" not in technology,
+                     f"{context}: manual_research requires a direct quest alternative")
         if "recipe_item" in technology:
             _string(technology["recipe_item"], f"{context}.recipe_item")
             _require(technology["recipe_item"] not in recipe_items, f"{context}: duplicate recipe item")
