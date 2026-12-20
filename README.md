@@ -43,6 +43,11 @@ game previews retain the AP main icon. There is no general random monster trap
 or compatibility handler for it. This is an unreleased development project;
 The APWorld owns the network item IDs. Both consumers use the data version in
 `manifest.json`.
+
+Data version 21 records the audited direct quest and alternate research sources.
+Manual research, a book, and a direct quest unlock can award the same three
+checks when the native node has more than one obtainable source. Refugee reward
+triggers retain relation gains that qualify the player for Teodoro's books.
 There are 487 item definitions; local seeds from earlier data versions must be regenerated.
 
 Data version 20 renames the Merchant loan acceptance check to

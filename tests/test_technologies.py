@@ -21,9 +21,19 @@ class TestTechnologies(unittest.TestCase):
             with self.subTest(technology=game_id):
                 self.assertEqual(3, len(technology["locations"]))
 
+    def test_farming_dialogue_has_its_own_check_and_three_direct_research_checks(self):
+        data = load_and_validate()
+        technology = data["technologies"]["Vegetable dishes"]
+        self.assertIs(technology["quest_unlock"], True)
+        self.assertEqual([f"Vegetable Dishes - Unlock {index}" for index in range(1, 4)], technology["locations"])
+        self.assertEqual(
+            [{"type": "technology_reward", "technology_id": "Vegetable dishes"}],
+            data["triggers"]["LOCATION_FARMER_ASK_ABOUT_FARMING"],
+        )
+
     def test_invalid_technology_metadata_is_rejected(self):
         for change in ("missing check", "duplicate check", "unknown dlc", "duplicate region",
-                       "extra book check", "extra quest check", "book with direct quest unlock"):
+                       "extra book check", "extra quest check", "manual research with a book"):
             with self.subTest(change=change), tempfile.TemporaryDirectory() as temporary:
                 root = Path(temporary) / "data"
                 shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "__pycache__"))
@@ -39,8 +49,8 @@ class TestTechnologies(unittest.TestCase):
                     technologies[first]["dlc"] = "UNKNOWN"
                 elif change == "duplicate region":
                     technologies[second]["region"] = technologies[first]["region"]
-                elif change == "book with direct quest unlock":
-                    next(value for value in technologies.values() if "recipe_item" in value)["quest_unlock"] = True
+                elif change == "manual research with a book":
+                    technologies["Vegetable set"]["manual_research"] = True
                 else:
                     field = "recipe_item" if change == "extra book check" else "quest_reward"
                     target = next(value for value in technologies.values() if field in value)

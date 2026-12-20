@@ -179,6 +179,24 @@
       "answer_index": 4
     }
   ],
+  "LOCATION_LIGHTHOUSE_KEEPER_ASK_ABOUT_FISH_DISHES": [
+    {
+      "type": "technology_reward",
+      "technology_id": "Fish"
+    }
+  ],
+  "LOCATION_THE_VILLAGE_LOOK_AT_EGGS": [
+    {
+      "type": "technology_reward",
+      "technology_id": "French cuisine"
+    }
+  ],
+  "LOCATION_FARMER_ASK_ABOUT_FARMING": [
+    {
+      "type": "technology_reward",
+      "technology_id": "Vegetable dishes"
+    }
+  ],
   "LOCATION_FARMER_REWARD_GET_PERMISSION_FOR_ALISA_1": [
     {
       "type": "flow_relation_reward",
@@ -2434,12 +2452,14 @@
   "LOCATION_REFUGEE_COOK_REWARD_BUILD_KITCHEN": [
     {
       "type": "flow_relation_reward",
+      "preserve_vanilla": true,
       "graph": "npc_refugee_cook",
       "node_id": "282",
       "runtime_node_id": 119
     },
     {
       "type": "flow_relation_reward",
+      "preserve_vanilla": true,
       "graph": "npc_refugee_cook",
       "node_id": "306",
       "runtime_node_id": 129
@@ -2448,6 +2468,7 @@
   "LOCATION_REFUGEE_COOK_REWARD_UPGRADE_KITCHEN": [
     {
       "type": "flow_relation_reward",
+      "preserve_vanilla": true,
       "graph": "npc_refugee_cook",
       "node_id": "334",
       "runtime_node_id": 142
@@ -2456,6 +2477,7 @@
   "LOCATION_REFUGEE_COOK_REWARD_BUILD_BEEHIVES": [
     {
       "type": "flow_relation_reward",
+      "preserve_vanilla": true,
       "graph": "npc_refugee_cook",
       "node_id": "15",
       "runtime_node_id": 6,
@@ -2465,6 +2487,7 @@
   "LOCATION_REFUGEE_TANNER_REWARD_BUILD_WORKPLACE": [
     {
       "type": "flow_relation_reward",
+      "preserve_vanilla": true,
       "graph": "npc_refugee_tanner",
       "node_id": "15",
       "runtime_node_id": 6,
@@ -2474,6 +2497,7 @@
   "LOCATION_REFUGEE_TANNER_REWARD_BUILD_FARM_FENCE": [
     {
       "type": "flow_relation_reward",
+      "preserve_vanilla": true,
       "graph": "npc_refugee_tanner",
       "node_id": "15",
       "runtime_node_id": 6,
@@ -2492,6 +2516,7 @@
   "LOCATION_REFUGEE_COFFIN_MAKER_REWARD_GIVE_IRON_CHISELS": [
     {
       "type": "flow_relation_reward",
+      "preserve_vanilla": true,
       "graph": "npc_refugee_coffin_maker",
       "node_id": "15",
       "runtime_node_id": 6,
@@ -2501,6 +2526,7 @@
   "LOCATION_REFUGEE_COFFIN_MAKER_REWARD_GIVE_WOOD_WEDGES": [
     {
       "type": "flow_relation_reward",
+      "preserve_vanilla": true,
       "graph": "npc_refugee_coffin_maker",
       "node_id": "15",
       "runtime_node_id": 6,
@@ -2510,6 +2536,7 @@
   "LOCATION_REFUGEE_COFFIN_MAKER_REWARD_BUILD_WORKPLACE": [
     {
       "type": "flow_relation_reward",
+      "preserve_vanilla": true,
       "graph": "npc_refugee_coffin_maker",
       "node_id": "406",
       "runtime_node_id": 144
@@ -2518,6 +2545,7 @@
   "LOCATION_REFUGEE_COFFIN_MAKER_REWARD_GIVE_GOLD_STEEL_CHISELS": [
     {
       "type": "flow_relation_reward",
+      "preserve_vanilla": true,
       "graph": "npc_refugee_coffin_maker",
       "node_id": "434",
       "runtime_node_id": 157
