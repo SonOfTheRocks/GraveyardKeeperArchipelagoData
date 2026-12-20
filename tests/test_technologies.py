@@ -15,15 +15,11 @@ class TestTechnologies(unittest.TestCase):
     def test_technologies_are_validated_as_runtime_data(self):
         data = load_and_validate()
         self.assertEqual(184, len(data["technologies"]))
-        self.assertEqual(487, len({location for technology in data["technologies"].values()
+        self.assertEqual(552, len({location for technology in data["technologies"].values()
                                   for location in technology["locations"]}))
         for game_id, technology in data["technologies"].items():
             with self.subTest(technology=game_id):
-                if technology.get("quest_unlock"):
-                    self.assertIn(len(technology["locations"]), (1, 3))
-                else:
-                    expected = 0 if "quest_reward" in technology else 1 if "recipe_item" in technology else 3
-                    self.assertEqual(expected, len(technology["locations"]))
+                self.assertEqual(3, len(technology["locations"]))
 
     def test_invalid_technology_metadata_is_rejected(self):
         for change in ("missing check", "duplicate check", "unknown dlc", "duplicate region",

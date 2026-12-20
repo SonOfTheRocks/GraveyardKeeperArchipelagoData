@@ -44,24 +44,16 @@ or compatibility handler for it. This is an unreleased development project;
 The APWorld owns the network item IDs. Both consumers must use version 13.
 There are 487 item definitions; local seeds from earlier data versions must be regenerated.
 
-Technology definitions contain only their actual research locations:
-- Each of the 28 recipe-book technologies (`recipe_item`) defines one check.
-- Each of the 153 self-researched technologies defines three checks, deliberately
-  awarded together when that technology is researched.
-- The three quest technologies (`quest_reward`: First slice, Grave plate, Iron)
-  define no research checks; their existing quest reward already covers the action.
-
-This gives 487 research checks. Unused second/third book checks and extra quest
-research checks have been removed from the definitions, regions and public location
-map rather than retained as reserved addresses. This pre-release cleanup changes
-research location IDs; use new version-8 seeds. `parents` contains the actual native
-IDs, including the Cyrillic capital letter in `Сomfort of faith`.
+Data version 19 defines three research checks for each of the 184 technology
+nodes and retires the five standalone scroll-use checks. Manual research, recipe
+books and direct quest research each award the checks for their node.
+First Slice, Grave Plate and Iron also award their existing quest reward.
+`parents` contains the exact native IDs.
 
 The 25 legacy technology-group items remain defined, but are excluded from new
 APWorld pools. Native technology progress/world effects remain separate from
 received recipe/work/perk ownership. Book previews and reload recovery use the same
-active location subset. Quest-root previews show the actual quest reward without
-reporting research checks. Previews do not publish hints.
+active location subset. Quest-root previews show the three research checks and the extra quest reward. Previews do not publish hints.
 
 There is no generated aggregate file and no content hash. Git pins the exact
 data revision used for a build. Because APWorld and client compare

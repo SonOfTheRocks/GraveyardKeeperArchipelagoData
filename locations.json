@@ -719,26 +719,6 @@
     "label": "Donkey Reward - Finish the revolution (Relation)",
     "parent_region": "REGION_PLAINS"
   },
-  "LOCATION_USE_SCROLL_FROM_CELLAR_TRUNK": {
-    "label": "Use Scroll - Found in Cellar Trunk",
-    "parent_region": "REGION_CELLAR"
-  },
-  "LOCATION_USE_SCROLL_FROM_MISS_CHAIN_1": {
-    "label": "Use Scroll - Bought from Miss Chain (1)",
-    "parent_region": "REGION_THE_DEAD_HORSE"
-  },
-  "LOCATION_USE_SCROLL_FROM_MISS_CHAIN_2": {
-    "label": "Use Scroll - Bought from Miss Chain (2)",
-    "parent_region": "REGION_THE_DEAD_HORSE"
-  },
-  "LOCATION_USE_SCROLL_FROM_MISS_CHAIN_3": {
-    "label": "Use Scroll - Bought from Miss Chain (3)",
-    "parent_region": "REGION_THE_DEAD_HORSE"
-  },
-  "LOCATION_USE_SCROLL_FROM_MISS_CHAIN_4": {
-    "label": "Use Scroll - Bought from Miss Chain (4)",
-    "parent_region": "REGION_THE_DEAD_HORSE"
-  },
   "LOCATION_THE_VILLAGE_LOOK_AT_EGGS": {
     "label": "The Village - Look at Eggs",
     "parent_region": "REGION_THE_VILLAGE"
