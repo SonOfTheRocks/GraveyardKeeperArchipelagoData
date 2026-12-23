@@ -10,6 +10,9 @@ Graveyard Keeper APWorld and the GraveyardKeepelago client.
 - `technologies.json`: native technology IDs, native parents, actual research checks and reward sources;
 - `manifest.json`: the explicit compatibility `data_version`.
 
+Data version 26 reduces each red, green and blue research-point AP reward
+to 25 points. Use matching consumers for the shared grant contract.
+
 Data version 25 reports the Bishop tool-access check when the current
 introduction enables the graveyard tool chest. The donation-box fallback
 reports the same location.
