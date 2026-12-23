@@ -21,15 +21,17 @@ class TestTechnologies(unittest.TestCase):
             with self.subTest(technology=game_id):
                 self.assertEqual(3, len(technology["locations"]))
 
-    def test_farming_dialogue_has_its_own_check_and_three_direct_research_checks(self):
+    def test_research_only_dialogues_have_three_checks_per_technology(self):
         data = load_and_validate()
-        technology = data["technologies"]["Vegetable dishes"]
-        self.assertIs(technology["quest_unlock"], True)
-        self.assertEqual([f"Vegetable Dishes - Unlock {index}" for index in range(1, 4)], technology["locations"])
-        self.assertEqual(
-            [{"type": "technology_reward", "technology_id": "Vegetable dishes"}],
-            data["triggers"]["LOCATION_FARMER_ASK_ABOUT_FARMING"],
-        )
+        for game_id, name in (("Vegetable dishes", "Vegetable Dishes"), ("Fish", "Fish Dishes"),
+                              ("French cuisine", "Egg Dishes"), ("Gathering", "Gathering"), ("Bread", "Bread"),
+                              ("First slice", "First Slice"), ("Grave plate", "Humble Marker"), ("Iron", "Iron")):
+            with self.subTest(technology=game_id):
+                technology = data["technologies"][game_id]
+                self.assertIs(technology["quest_unlock"], True)
+                self.assertEqual([f"{name} - Unlock {index}" for index in range(1, 4)], technology["locations"])
+                self.assertFalse(any(trigger.get("technology_id") == game_id
+                                     for triggers in data["triggers"].values() for trigger in triggers))
 
     def test_campfire_covers_optional_camp_research(self):
         technologies = load_and_validate()["technologies"]
@@ -37,6 +39,7 @@ class TestTechnologies(unittest.TestCase):
         camp = {key for key, value in technologies.items() if value["dlc"] == "GAME_OF_CRONE"}
         self.assertEqual(camp - {"tech_bag_universal", "tech_bag_universal_big"}, marked)
         self.assertEqual(20, len(marked))
+
 
     def test_invalid_technology_metadata_is_rejected(self):
         for change in ("missing check", "duplicate check", "unknown dlc", "duplicate region",
@@ -59,8 +62,11 @@ class TestTechnologies(unittest.TestCase):
                 elif change == "manual research with a book":
                     technologies["Vegetable set"]["manual_research"] = True
                 else:
-                    field = "recipe_item" if change == "extra book check" else "quest_reward"
-                    target = next(value for value in technologies.values() if field in value)
+                    if change == "extra book check":
+                        target = next(value for value in technologies.values() if "recipe_item" in value)
+                    else:
+                        target = technologies[first]
+                        target["quest_reward"] = "Tutorial - Get First Flesh"
                     target["locations"].append("Unexpected research check")
                 (root / "technologies.json").write_text(json.dumps(technologies), encoding="utf-8")
                 with self.assertRaises(DataValidationError):

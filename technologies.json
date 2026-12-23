@@ -7,7 +7,7 @@
       "First Slice - Unlock 2",
       "First Slice - Unlock 3"
     ],
-    "quest_reward": "Tutorial - Enter Morgue with Corpse",
+    "quest_unlock": true,
     "parents": []
   },
   "The Beginning Of Alchemy": {
@@ -390,7 +390,7 @@
       "Humble Marker - Unlock 2",
       "Humble Marker - Unlock 3"
     ],
-    "quest_reward": "Tutorial - Talk to Bishop (1)",
+    "quest_unlock": true,
     "parents": []
   },
   "Light of faith": {
@@ -1172,7 +1172,7 @@
       "Iron - Unlock 2",
       "Iron - Unlock 3"
     ],
-    "quest_reward": "Krezvold Reward - Ask about metal ore",
+    "quest_unlock": true,
     "parents": []
   },
   "Primitive forging": {

@@ -10,6 +10,10 @@ Graveyard Keeper APWorld and the GraveyardKeepelago client.
 - `technologies.json`: native technology IDs, native parents, actual research checks and reward sources;
 - `manifest.json`: the explicit compatibility `data_version`.
 
+Data version 24 removes eight standalone checks that duplicated direct
+research. Each research node awards its existing three checks. Consumers
+compact the remaining location addresses and require a new development seed.
+
 Data version 23 marks 20 Game of Crone technologies for campfire research
 after any ending. The two Universal Bag books keep their mandatory sources.
 The campfire reports the existing three checks for each technology.
