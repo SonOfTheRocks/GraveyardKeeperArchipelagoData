@@ -40,7 +40,6 @@ class TestTechnologies(unittest.TestCase):
         self.assertEqual(camp - {"tech_bag_universal", "tech_bag_universal_big"}, marked)
         self.assertEqual(20, len(marked))
 
-
     def test_invalid_technology_metadata_is_rejected(self):
         for change in ("missing check", "duplicate check", "unknown dlc", "duplicate region",
                        "extra book check", "extra quest check", "manual research with a book"):
