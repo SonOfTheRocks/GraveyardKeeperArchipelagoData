@@ -12,6 +12,12 @@ load_and_validate = validation.load_and_validate
 
 
 class TestSharedData(unittest.TestCase):
+    def test_research_point_rewards_give_twenty_five_points(self):
+        grants = load_and_validate()["grants"]
+        for color in ("RED", "GREEN", "BLUE"):
+            with self.subTest(color=color):
+                self.assertEqual(25, grants[f"ITEM_{color}_RESEARCH_POINTS"]["amount"])
+
     def test_shared_data_is_valid(self):
         data = load_and_validate()
         self.assertGreater(data["manifest"]["data_version"], 0)

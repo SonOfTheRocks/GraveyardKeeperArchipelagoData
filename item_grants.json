@@ -36,17 +36,17 @@
   "ITEM_RED_RESEARCH_POINTS": {
     "type": "research_points",
     "color": "red",
-    "amount": 100
+    "amount": 25
   },
   "ITEM_GREEN_RESEARCH_POINTS": {
     "type": "research_points",
     "color": "green",
-    "amount": 100
+    "amount": 25
   },
   "ITEM_BLUE_RESEARCH_POINTS": {
     "type": "research_points",
     "color": "blue",
-    "amount": 100
+    "amount": 25
   },
   "ITEM_PBUFF_BEER_THIRST": {
     "type": "permanent_buff",
