@@ -43,7 +43,7 @@ class TestSharedData(unittest.TestCase):
             if trigger["type"].startswith("flow_")
         ]
 
-        self.assertEqual(298, len(flow_triggers))
+        self.assertEqual(299, len(flow_triggers))
         self.assertTrue(all(trigger["runtime_node_id"] > 0 for trigger in flow_triggers))
 
     def test_entering_morgue_uses_the_automatic_first_slice_technology(self):
