@@ -26,6 +26,12 @@
   "LOCATION_TUTORIAL_REWARD_TALK_TO_BISHOP_3": [
     {
       "type": "flow_quest_reward",
+      "graph": "npc_bishop",
+      "node_id": "407",
+      "runtime_node_id": 162
+    },
+    {
+      "type": "flow_quest_reward",
       "graph": "donat_box",
       "node_id": "23",
       "runtime_node_id": 10
