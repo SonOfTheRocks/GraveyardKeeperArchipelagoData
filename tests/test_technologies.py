@@ -31,6 +31,13 @@ class TestTechnologies(unittest.TestCase):
             data["triggers"]["LOCATION_FARMER_ASK_ABOUT_FARMING"],
         )
 
+    def test_campfire_covers_optional_camp_research(self):
+        technologies = load_and_validate()["technologies"]
+        marked = {key for key, value in technologies.items() if value.get("campfire_research")}
+        camp = {key for key, value in technologies.items() if value["dlc"] == "GAME_OF_CRONE"}
+        self.assertEqual(camp - {"tech_bag_universal", "tech_bag_universal_big"}, marked)
+        self.assertEqual(20, len(marked))
+
     def test_invalid_technology_metadata_is_rejected(self):
         for change in ("missing check", "duplicate check", "unknown dlc", "duplicate region",
                        "extra book check", "extra quest check", "manual research with a book"):

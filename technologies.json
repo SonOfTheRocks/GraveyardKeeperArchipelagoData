@@ -147,6 +147,7 @@
   "tech_bag_alchemy": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/ALCHEMISTS_BAG",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Alchemists Bag - Unlock 1",
       "Alchemists Bag - Unlock 2",
@@ -265,6 +266,7 @@
   "tech_bag_farming": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/FARMERS_BAG",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Farmers Bag - Unlock 1",
       "Farmers Bag - Unlock 2",
@@ -289,6 +291,7 @@
   "tech_bag_fishing": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/FISHERMANS_BAG",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Fishermans Bag - Unlock 1",
       "Fishermans Bag - Unlock 2",
@@ -301,6 +304,7 @@
   "tech_bag_tools": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/TOOL_BAG",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Tool Bag - Unlock 1",
       "Tool Bag - Unlock 2",
@@ -323,6 +327,7 @@
   "tech_bag_potions": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/POTION_BAG",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Potion Bag - Unlock 1",
       "Potion Bag - Unlock 2",
@@ -334,6 +339,7 @@
   "tech_bag_builder": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/BUILDERS_BAG",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Builders Bag - Unlock 1",
       "Builders Bag - Unlock 2",
@@ -345,6 +351,7 @@
   "tech_bag_food": {
     "region": "REGION_TECH_TREE_ANATOMY_AND_ALCHEMY/FOOD_BAG",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Food Bag - Unlock 1",
       "Food Bag - Unlock 2",
@@ -630,6 +637,7 @@
   "Advanced gravestones": {
     "region": "REGION_TECH_TREE_THEOLOGY/ADVANCED_GRAVESTONES",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Advanced Gravestones - Unlock 1",
       "Advanced Gravestones - Unlock 2",
@@ -666,6 +674,7 @@
   "Advanced gravestones II": {
     "region": "REGION_TECH_TREE_THEOLOGY/ADVANCED_GRAVESTONES_2",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Advanced Gravestones 2 - Unlock 1",
       "Advanced Gravestones 2 - Unlock 2",
@@ -678,6 +687,7 @@
   "Stone statues": {
     "region": "REGION_TECH_TREE_THEOLOGY/STONE_STATUES",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Stone Statues - Unlock 1",
       "Stone Statues - Unlock 2",
@@ -689,6 +699,7 @@
   "Marble statues": {
     "region": "REGION_TECH_TREE_THEOLOGY/MARBLE_STATUES",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Marble Statues - Unlock 1",
       "Marble Statues - Unlock 2",
@@ -700,6 +711,7 @@
   "Marble fences": {
     "region": "REGION_TECH_TREE_THEOLOGY/MARBLE_FENCES",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Marble Fences - Unlock 1",
       "Marble Fences - Unlock 2",
@@ -1906,6 +1918,7 @@
   "Simple snacks": {
     "region": "REGION_TECH_TREE_COOKERY/SIMPLE_SNACKS",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Simple Snacks - Unlock 1",
       "Simple Snacks - Unlock 2",
@@ -1928,6 +1941,7 @@
   "Vegetable set": {
     "region": "REGION_TECH_TREE_COOKERY/VEGETABLE_SET",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Vegetable Set - Unlock 1",
       "Vegetable Set - Unlock 2",
@@ -1940,6 +1954,7 @@
   "Milk processing": {
     "region": "REGION_TECH_TREE_COOKERY/MILK_PROCESSING",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Milk Processing - Unlock 1",
       "Milk Processing - Unlock 2",
@@ -1952,6 +1967,7 @@
   "In Lentil We Trust": {
     "region": "REGION_TECH_TREE_COOKERY/IN_LENTIL_WE_TRUST",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "In Lentil We Trust - Unlock 1",
       "In Lentil We Trust - Unlock 2",
@@ -1964,6 +1980,7 @@
   "Patties": {
     "region": "REGION_TECH_TREE_COOKERY/PATTIES",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Patties - Unlock 1",
       "Patties - Unlock 2",
@@ -1975,6 +1992,7 @@
   "Cheese dishes": {
     "region": "REGION_TECH_TREE_COOKERY/CHEESE_DISHES",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Cheese Dishes - Unlock 1",
       "Cheese Dishes - Unlock 2",
@@ -1986,6 +2004,7 @@
   "Jelly desserts": {
     "region": "REGION_TECH_TREE_COOKERY/JELLY_DESSERTS",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Jelly Desserts - Unlock 1",
       "Jelly Desserts - Unlock 2",
@@ -1997,6 +2016,7 @@
   "Honey cake": {
     "region": "REGION_TECH_TREE_COOKERY/HONEY_CAKE",
     "dlc": "GAME_OF_CRONE",
+    "campfire_research": true,
     "locations": [
       "Honey Cake - Unlock 1",
       "Honey Cake - Unlock 2",

@@ -179,7 +179,7 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
         _string(game_id, context)
         _require(isinstance(technology, dict) and {"region", "dlc", "locations", "parents"} <= set(technology) and
                  set(technology) <= {"region", "dlc", "locations", "parents", "recipe_item", "quest_reward",
-                                     "quest_unlock", "manual_research"},
+                                     "quest_unlock", "manual_research", "campfire_research"},
                  f"{context}: invalid fields")
         _string(technology["region"], f"{context}.region")
         _require(technology["region"] not in technology_regions, f"{context}: duplicate research region")
@@ -191,6 +191,10 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
         _require(len(technology["locations"]) == 3, f"{context}.locations: expected 3 research checks")
         if "quest_unlock" in technology:
             _require(technology["quest_unlock"] is True, f"{context}.quest_unlock: expected true")
+        if "campfire_research" in technology:
+            _require(technology["campfire_research"] is True and technology["dlc"] == "GAME_OF_CRONE"
+                     and "quest_reward" not in technology,
+                     f"{context}: campfire research requires a Game of Crone research node")
         _string_list(technology["parents"], f"{context}.parents")
         _require(set(technology["parents"]) <= set(technologies), f"{context}: unknown parent technology")
         _require(game_id not in technology["parents"], f"{context}: technology cannot be its own parent")
