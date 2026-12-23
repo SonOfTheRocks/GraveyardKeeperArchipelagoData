@@ -3,17 +3,9 @@
     "label": "Yorick Reward - Meet him after the first burial",
     "parent_region": "REGION_SWEET_HOME"
   },
-  "LOCATION_TUTORIAL_REWARD_ENTER_MORGUE_WITH_CORPSE": {
-    "label": "Tutorial - Enter Morgue with Corpse",
-    "parent_region": "REGION_MORGUE"
-  },
   "LOCATION_TUTORIAL_REWARD_GET_FIRST_FLESH": {
     "label": "Tutorial - Get First Flesh",
     "parent_region": "REGION_MORGUE"
-  },
-  "LOCATION_TUTORIAL_REWARD_TALK_TO_BISHOP_1": {
-    "label": "Tutorial - Talk to Bishop (1)",
-    "parent_region": "REGION_OLD_GRAVEYARD"
   },
   "LOCATION_TUTORIAL_REWARD_TALK_TO_BISHOP_2": {
     "label": "Tutorial - Talk to Bishop (2)",
@@ -519,10 +511,6 @@
     "label": "Snake - Tell him the rat race has been held",
     "parent_region": "REGION_SACRIFICE_ZONE"
   },
-  "LOCATION_FARMER_ASK_ABOUT_FARMING": {
-    "label": "Farmer - Ask about farming",
-    "parent_region": "REGION_WHEAT_FARM"
-  },
   "LOCATION_HORADRIC_REWARD_ASK_ABOUT_KITCHEN_GARDEN": {
     "label": "Horadric - Ask about kitchen garden",
     "parent_region": "REGION_THE_DEAD_HORSE"
@@ -563,29 +551,13 @@
     "label": "Krezvold Reward - Give him Horadric's letter (4)",
     "parent_region": "REGION_THE_VILLAGE"
   },
-  "LOCATION_KREZVOLD_REWARD_ASK_ABOUT_METAL_ORE": {
-    "label": "Krezvold Reward - Ask about metal ore",
-    "parent_region": "REGION_THE_VILLAGE"
-  },
   "LOCATION_KREZVOLD_REWARD_KILL_SLIMES": {
     "label": "Krezvold Reward - Kill Slimes",
     "parent_region": "REGION_THE_VILLAGE"
   },
-  "LOCATION_LIGHTHOUSE_KEEPER_ASK_ABOUT_FISH_DISHES": {
-    "label": "Lighthouse Keeper - Ask about fish dishes",
-    "parent_region": "REGION_LIGHTHOUSE"
-  },
   "LOCATION_TRESS_REWARD_FOR_FIXING_THE_VILLAGE": {
     "label": "Tress Reward - For repairing the Village",
     "parent_region": "REGION_THE_VILLAGE"
-  },
-  "LOCATION_GERRY_REWARD_COME_BACK_FROM_THE_VILLAGE_1": {
-    "label": "Gerry Reward - Come back from the village (1)",
-    "parent_region": "REGION_PLAINS"
-  },
-  "LOCATION_GERRY_REWARD_COME_BACK_FROM_THE_VILLAGE_2": {
-    "label": "Gerry Reward - Come back from the village (2)",
-    "parent_region": "REGION_PLAINS"
   },
   "LOCATION_GERRY_REWARD_GIVE_BEER": {
     "label": "Gerry Reward - Give him a copper-quality beer",
@@ -718,10 +690,6 @@
   "LOCATION_DONKEY_REWARD_FINISH_REVOLUTION_RELATION": {
     "label": "Donkey Reward - Finish the revolution (Relation)",
     "parent_region": "REGION_PLAINS"
-  },
-  "LOCATION_THE_VILLAGE_LOOK_AT_EGGS": {
-    "label": "The Village - Look at Eggs",
-    "parent_region": "REGION_THE_VILLAGE"
   },
   "LOCATION_ROYAL_SERVICES_REWARD_BUY_CITIZENSHIP": {
     "label": "Royal Services - Citizen/Pay 10 Bronze",

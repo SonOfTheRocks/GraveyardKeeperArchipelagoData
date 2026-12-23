@@ -7,12 +7,6 @@
       "runtime_node_id": 24
     }
   ],
-  "LOCATION_TUTORIAL_REWARD_ENTER_MORGUE_WITH_CORPSE": [
-    {
-      "type": "technology_reward",
-      "technology_id": "First slice"
-    }
-  ],
   "LOCATION_TUTORIAL_REWARD_GET_FIRST_FLESH": [
     {
       "type": "craft_completion_reward",
@@ -21,12 +15,6 @@
     {
       "type": "craft_completion_reward",
       "craft_id": "ex:mf_preparation_2:flesh"
-    }
-  ],
-  "LOCATION_TUTORIAL_REWARD_TALK_TO_BISHOP_1": [
-    {
-      "type": "technology_reward",
-      "technology_id": "Grave plate"
     }
   ],
   "LOCATION_TUTORIAL_REWARD_TALK_TO_BISHOP_2": [
@@ -177,24 +165,6 @@
       "node_id": "13",
       "runtime_node_id": 5,
       "answer_index": 4
-    }
-  ],
-  "LOCATION_LIGHTHOUSE_KEEPER_ASK_ABOUT_FISH_DISHES": [
-    {
-      "type": "technology_reward",
-      "technology_id": "Fish"
-    }
-  ],
-  "LOCATION_THE_VILLAGE_LOOK_AT_EGGS": [
-    {
-      "type": "technology_reward",
-      "technology_id": "French cuisine"
-    }
-  ],
-  "LOCATION_FARMER_ASK_ABOUT_FARMING": [
-    {
-      "type": "technology_reward",
-      "technology_id": "Vegetable dishes"
     }
   ],
   "LOCATION_FARMER_REWARD_GET_PERMISSION_FOR_ALISA_1": [
@@ -1230,19 +1200,6 @@
       "runtime_node_id": 21
     }
   ],
-  "LOCATION_KREZVOLD_REWARD_ASK_ABOUT_METAL_ORE": [
-    {
-      "type": "flow_quest_reward",
-      "graph": "npc_blacksmith",
-      "node_id": "11",
-      "runtime_node_id": 4,
-      "answer_index": 1
-    },
-    {
-      "type": "technology_reward",
-      "technology_id": "Iron"
-    }
-  ],
   "LOCATION_KREZVOLD_REWARD_KILL_SLIMES": [
     {
       "type": "flow_quest_reward",
@@ -1259,18 +1216,6 @@
       "node_id": "13",
       "runtime_node_id": 5,
       "answer_index": 2
-    }
-  ],
-  "LOCATION_GERRY_REWARD_COME_BACK_FROM_THE_VILLAGE_1": [
-    {
-      "type": "technology_reward",
-      "technology_id": "Gathering"
-    }
-  ],
-  "LOCATION_GERRY_REWARD_COME_BACK_FROM_THE_VILLAGE_2": [
-    {
-      "type": "technology_reward",
-      "technology_id": "Bread"
     }
   ],
   "LOCATION_GERRY_REWARD_GIVE_BEER": [
