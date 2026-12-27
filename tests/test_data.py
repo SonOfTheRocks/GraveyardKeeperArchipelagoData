@@ -12,6 +12,15 @@ load_and_validate = validation.load_and_validate
 
 
 class TestSharedData(unittest.TestCase):
+    def test_manifest_version_requires_a_positive_integer(self):
+        for value in (0, -1, True, 1.5, "28"):
+            def invalid_manifest(path):
+                return {"data_version": value} if path.name == "manifest.json" else _load(path)
+
+            with self.subTest(value=value), patch.object(validation, "_load", side_effect=invalid_manifest):
+                with self.assertRaises(DataValidationError):
+                    load_and_validate()
+
     def test_casual_prayer_grants_the_native_sermon_book(self):
         self.assertEqual(
             {"type": "game_item", "item_id": "b_empty"},

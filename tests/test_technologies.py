@@ -12,6 +12,22 @@ load_and_validate = validation.load_and_validate
 
 
 class TestTechnologies(unittest.TestCase):
+    def test_multi_node_parent_cycle_is_rejected_by_the_validator(self):
+        original_load = validation._load
+
+        def cyclic_parents(path):
+            result = original_load(path)
+            if path.name == "technologies.json":
+                first, second = list(result)[:2]
+                result[first]["parents"] = [second]
+                result[second]["parents"] = [first]
+            return result
+
+        from unittest.mock import patch
+        with patch.object(validation, "_load", side_effect=cyclic_parents):
+            with self.assertRaisesRegex(DataValidationError, "cyclic parent dependencies"):
+                load_and_validate()
+
     def test_technologies_are_validated_as_runtime_data(self):
         data = load_and_validate()
         self.assertEqual(184, len(data["technologies"]))

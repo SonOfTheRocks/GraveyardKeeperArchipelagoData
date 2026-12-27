@@ -7,6 +7,11 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
+try:
+    from .grant_ownership import GrantOwnershipError, validate_unlock_ownership
+except ImportError:
+    from grant_ownership import GrantOwnershipError, validate_unlock_ownership
+
 ROOT = Path(__file__).resolve().parent
 DLCS = {"BASE_GAME", "STRANGER_SINS", "GAME_OF_CRONE", "BETTER_SAVE_SOUL"}
 CLASSIFICATIONS = {"PROGRESSION", "USEFUL", "FILLER", "TRAP"}
@@ -81,8 +86,9 @@ def _validate_grant(value: Any, context: str) -> None:
         _require(isinstance(value["stages"], list) and value["stages"], f"{context}.stages: expected a non-empty list")
         for index, stage in enumerate(value["stages"]):
             _string_list(stage, f"{context}.stages[{index}]")
+            _require(bool(stage), f"{context}.stages[{index}]: expected a non-empty stage")
     if "amount" in value:
-        _require(isinstance(value["amount"], int) and value["amount"] > 0, f"{context}.amount: expected a positive integer")
+        _require(type(value["amount"]) is int and value["amount"] > 0, f"{context}.amount: expected a positive integer")
     if "color" in value:
         _require(value["color"] in {"red", "green", "blue"}, f"{context}.color: unsupported color")
     if "icon" in value:
@@ -92,7 +98,7 @@ def _validate_grant(value: Any, context: str) -> None:
 def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
     manifest = _load(root / "manifest.json")
     _require(set(manifest) == {"data_version"}, "manifest: expected only data_version")
-    _require(isinstance(manifest["data_version"], int) and manifest["data_version"] > 0, "manifest.data_version: expected a positive integer")
+    _require(type(manifest["data_version"]) is int and manifest["data_version"] > 0, "manifest.data_version: expected a positive integer")
 
     items: dict[str, Any] = {}
     for path in sorted((root / "items").rglob("*.json")):
@@ -127,6 +133,11 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
     for key, grant in grants.items():
         _validate_grant(grant, f"item_grants.{key}")
 
+    try:
+        validate_unlock_ownership(grants, _load(root / "unlock_overlap_exceptions.json"))
+    except GrantOwnershipError as error:
+        raise DataValidationError(f"item_grants: {error}") from error
+
     for key, grant in grants.items():
         if grant["type"] == "trap":
             _require(items[key]["classification"] == "TRAP", f"{key}: trap grants require TRAP classification")
@@ -159,10 +170,10 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
             for field in required - {"runtime_node_id"}:
                 _string(trigger[field], f"{context}.{field}")
             if "runtime_node_id" in trigger:
-                _require(isinstance(trigger["runtime_node_id"], int) and trigger["runtime_node_id"] > 0,
+                _require(type(trigger["runtime_node_id"]) is int and trigger["runtime_node_id"] > 0,
                          f"{context}.runtime_node_id: expected a positive integer")
             if "answer_index" in trigger:
-                _require(isinstance(trigger["answer_index"], int) and trigger["answer_index"] >= 0, f"{context}.answer_index: expected a non-negative integer")
+                _require(type(trigger["answer_index"]) is int and trigger["answer_index"] >= 0, f"{context}.answer_index: expected a non-negative integer")
             if "preserve_vanilla" in trigger:
                 _require(trigger["preserve_vanilla"] is True, f"{context}.preserve_vanilla: expected true")
             serialized = json.dumps(trigger, sort_keys=True, separators=(",", ":"))
@@ -213,6 +224,22 @@ def load_and_validate(root: Path = ROOT) -> dict[str, Any]:
         for location in technology["locations"]:
             _require(location not in technology_locations, f"{context}: duplicate technology location")
             technology_locations.add(location)
+
+    visited: set[str] = set()
+    active: set[str] = set()
+
+    def visit(game_id):
+        _require(game_id not in active, f"technologies.{game_id}: cyclic parent dependencies")
+        if game_id in visited:
+            return
+        active.add(game_id)
+        for parent in technologies[game_id]["parents"]:
+            visit(parent)
+        active.remove(game_id)
+        visited.add(game_id)
+
+    for game_id in technologies:
+        visit(game_id)
 
     return {"manifest": manifest, "items": items, "grants": grants, "locations": locations, "triggers": triggers,
             "technologies": technologies}
