@@ -12,6 +12,12 @@ load_and_validate = validation.load_and_validate
 
 
 class TestSharedData(unittest.TestCase):
+    def test_casual_prayer_grants_the_native_sermon_book(self):
+        self.assertEqual(
+            {"type": "game_item", "item_id": "b_empty"},
+            load_and_validate()["grants"]["ITEM_CASUAL_PRAYER"],
+        )
+
     def test_research_point_rewards_give_twenty_five_points(self):
         grants = load_and_validate()["grants"]
         for color in ("RED", "GREEN", "BLUE"):
