@@ -423,7 +423,7 @@
   },
   "ITEM_CASUAL_PRAYER": {
     "type": "game_item",
-    "item_id": "preach_1"
+    "item_id": "b_empty"
   },
   "ITEM_A_BRICK_FROM_THE_CHURCH": {
     "type": "game_item",

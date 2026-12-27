@@ -10,6 +10,11 @@ Graveyard Keeper APWorld and the GraveyardKeepelago client.
 - `technologies.json`: native technology IDs, native parents, actual research checks and reward sources;
 - `manifest.json`: the explicit compatibility `data_version`.
 
+Data version 27 corrects Casual prayer to the native sermon book `b_empty`.
+The legacy `preach_1` item is unused and cannot produce the expected Faith.
+AP item names and numeric IDs are unchanged. Rebuild both consumers with this
+revision; already-delivered legacy items are not replaced automatically.
+
 Data version 26 reduces each red, green and blue research-point AP reward
 to 25 points. Use matching consumers for the shared grant contract.
 
