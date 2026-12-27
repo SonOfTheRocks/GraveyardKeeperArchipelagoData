@@ -7,6 +7,30 @@ from . import validation
 
 
 class TestNativeGrants(unittest.TestCase):
+    def test_saw_grants_sawhorse_then_circular_saw_without_granting_stockpile(self):
+        # Native construction recipes: mf_beam_gantry_1_place costs 10 sticks;
+        # mf_timber_1_place is the separate timber stockpile.
+        grants = validation.load_and_validate()["grants"]
+        self.assertEqual([["mf_wood_builddesk:p:mf_beam_gantry_1_place"],
+                          ["mf_wood_builddesk:p:mf_saw_1_place"]],
+                         grants["ITEM_BP_PROGRESSIVE_SAW"]["stages"])
+        self.assertEqual(["mf_wood_builddesk:p:mf_timber_1_place"],
+                         grants["ITEM_BP_TIMBER_STOCKPILE"]["craft_ids"])
+
+    def test_urns_grant_their_distinct_native_recipes(self):
+        # Native Corpses burning / Corpses burning 2 grant funeral_urn_1 / _2.
+        grants = validation.load_and_validate()["grants"]
+        self.assertEqual(["funeral_urn_1"], grants["ITEM_LEARN_CREATE_CERAMIC_FUNERAL_URN"]["craft_ids"])
+        self.assertEqual(["funeral_urn_2"], grants["ITEM_LEARN_CREATE_PORCELAIN_FUNERAL_URN"]["craft_ids"])
+
+    def test_axeman_grants_only_the_perk_and_tree_felling_controls_large_trees(self):
+        # AP deliberately separates the two rewards of vanilla Woodcutter.
+        grants = validation.load_and_validate()["grants"]
+        self.assertEqual({"type": "perk_unlock", "perk_id": "p_axeman", "craft_ids": [], "work_ids": []},
+                         grants["ITEM_PERK_AXEMAN"])
+        self.assertEqual([["t_wood_small"], ["t_wood_big"]],
+                         grants["ITEM_LEARN_GATHERING_PROGRESSIVE_TREE_FELLING"]["stages"])
+
     def test_material_recovery_uses_the_recipes_for_the_actual_grave_items(self):
         # Native craft_data.needs: grave_bot_wd_1, grave_top_sculpt_stn_1/_2.
         grants = validation.load_and_validate()["grants"]

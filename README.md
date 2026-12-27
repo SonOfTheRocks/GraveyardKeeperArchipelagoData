@@ -15,6 +15,14 @@ The legacy `preach_1` item is unused and cannot produce the expected Faith.
 AP item names and numeric IDs are unchanged. Rebuild both consumers with this
 revision; already-delivered legacy items are not replaced automatically.
 
+Data version 28 corrects three native grant targets: Progressive Saw first
+unlocks the sawhorse (`mf_beam_gantry_1_place`), the porcelain funeral urn uses
+`funeral_urn_2`, and Axeman grants only `p_axeman`. Large trees (`t_wood_big`)
+are exclusively unlocked by Progressive Tree Felling stage 2. Existing saves
+that already received the old work are not revoked by this data change.
+Names, network IDs and progressive stage counts are unchanged. Both consumers
+must use the same version-28 revision.
+
 Data version 26 reduces each red, green and blue research-point AP reward
 to 25 points. Use matching consumers for the shared grant contract.
 

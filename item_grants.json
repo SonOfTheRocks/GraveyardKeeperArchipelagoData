@@ -1131,7 +1131,7 @@
     "type": "progressive_craft_unlock",
     "stages": [
       [
-        "mf_wood_builddesk:p:mf_timber_1_place"
+        "mf_wood_builddesk:p:mf_beam_gantry_1_place"
       ],
       [
         "mf_wood_builddesk:p:mf_saw_1_place"
@@ -1589,9 +1589,7 @@
     "type": "perk_unlock",
     "perk_id": "p_axeman",
     "craft_ids": [],
-    "work_ids": [
-      "t_wood_big"
-    ]
+    "work_ids": []
   },
   "ITEM_PERK_MINER": {
     "type": "perk_unlock",
@@ -2593,7 +2591,7 @@
   "ITEM_LEARN_CREATE_PORCELAIN_FUNERAL_URN": {
     "type": "craft_unlock",
     "craft_ids": [
-      "funeral_urn_1"
+      "funeral_urn_2"
     ]
   },
   "ITEM_LEARN_CREATE_CANDLE_1": {
