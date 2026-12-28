@@ -133,17 +133,11 @@ paths: set `GK_NATIVE_EXPORTS` to the raw GameData JSON directory,
 `GK_TECHNOLOGY_ACTIONS_REPORT` to the technology-action report. A supplied invalid
 path fails instead of silently skipping the audit.
 
-To compare two consumer checkouts explicitly, run:
-
-```powershell
-python audit_checkouts.py --left <apworld>/worlds/graveyard_keeper/data/shared --right <client>/External/GraveyardKeeperData
-```
-
-Both selected roots are validated and their runtime data is compared. Normal
-data tests never look for a sibling client checkout. APWorld model, rule,
-reachability and slot-data tests remain in the APWorld; actual delivery and
-receipt-state tests remain in the client. This validation/test migration changes
-no runtime data and keeps data version 28.
+Shared Data validates its own data. Each consumer selects its revision through
+its Git submodule pin and tests its processing of those definitions. APWorld
+model, rule, reachability and slot-data tests remain in the APWorld; actual
+delivery and receipt-state tests remain in the client. This validation/test
+migration changes no runtime data and keeps data version 28.
 
 Pull requests compare against their base branch and reject runtime data changes
 that do not increase `data_version`.

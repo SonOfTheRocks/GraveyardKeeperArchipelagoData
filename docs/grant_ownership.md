@@ -44,12 +44,12 @@ rejected exceptions without exempting any production grants.
 | Raw parts of `test_location_triggers.py` | `tests/test_location_triggers.py`, `tests/test_native_exports.py` | Quest reward coverage against AP events, runtime models and slot data |
 | Raw classifications in `test_general_data_integrity.py` | `tests/test_item_grants.py` | AP-calculated progression, recipe and workstation references |
 | Technology source evidence and raw-source assertions | `tests/test_technology_sources.py`, `tests/fixtures/technology_source_evidence.json` | Book/vendor/quest/reveal route integration using the shared fixture |
-| Implicit sibling-checkout comparisons | `audit_checkouts.py` and its standalone CLI tests | Explicit opt-in `test/integration/test_shared_checkouts.py` with `GK_CLIENT_CHECKOUT` |
 
-The church-blueprint and recipe-default tests now compare AP models against
-their own pinned shared definitions on every run. Together with the explicit
-checkout audit this preserves their former cross-consumer comparison, without
-making normal APWorld tests depend on an external checkout.
+The church-blueprint and recipe-default tests compare AP models against their
+own pinned shared definitions on every run. Each consumer owns its submodule
+pin and tests its processing of those definitions. Shared Data validates only
+its own data; no checkout-comparison script or external consumer checkout is
+required.
 
 The schema checks moved without weakening their assertions. The validator now
 also rejects empty progressive stages and Boolean values where migrated tests
@@ -75,9 +75,6 @@ From the APWorld, after its normal environment setup:
 ```powershell
 python ModuleUpdate.py
 python -m pytest worlds/graveyard_keeper/test/data_integrity -q --tb=short
-# Explicit integration audit only when requested:
-$env:GK_CLIENT_CHECKOUT = '<client checkout root>'
-python -m pytest worlds/graveyard_keeper/test/integration -q
 ```
 
 The client continues to test embedded and legacy grant application, progressive

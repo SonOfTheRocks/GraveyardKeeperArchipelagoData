@@ -36,7 +36,6 @@ class TestDataVersion(unittest.TestCase):
             "tests/__init__.py",
             "grant_ownership.py",
             "unlock_overlap_exceptions.json",
-            "audit_checkouts.py",
             "docs/grant_ownership.md",
         ]
         self.assertFalse(requires_data_version_bump(paths))
