@@ -15,7 +15,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: python validate_data.py
-      - run: python -m unittest discover -s tests -t .
+      - name: Run standalone data tests without consumer import paths
+        run: python -I -m unittest discover -s tests -t .
       - name: Test package-relative imports used by nested checkouts
         run: python -m unittest discover -s tests -t ..
       - name: Require a data version bump for runtime data changes

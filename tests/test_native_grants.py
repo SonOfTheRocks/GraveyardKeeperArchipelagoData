@@ -79,6 +79,24 @@ class TestNativeGrants(unittest.TestCase):
             with self.assertRaisesRegex(validation.DataValidationError, "one native craft"):
                 validation.load_and_validate()
 
+    def test_raw_game_corrections_are_not_regressed_to_old_factory_values(self):
+        self.raw_grants = validation.load_and_validate()["grants"]
+        self.assertEqual("p_big_guy", self.raw_grants["ITEM_PERK_BIG_GUY"]["perk_id"])
+        self.assertEqual(
+            ["souls_builddesk::soul_healing_for_human"],
+            self.raw_grants["ITEM_BP_HUMAN_SOUL_HEALING"]["craft_ids"],
+        )
+        # preach_1 is marked not_used; the Bishop's usable sermon book is b_empty.
+        self.assertEqual("b_empty", self.raw_grants["ITEM_CASUAL_PRAYER"]["item_id"])
+        self.assertEqual("global_control", self.raw_grants["ITEM_REMOTE_CRAFTING"]["item_id"])
+        self.assertEqual(
+            {
+                "type": "flow_script",
+                "script_id": "elevator_and_supplies_place",
+            },
+            self.raw_grants["ITEM_BP_CRATE_FACTORY"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

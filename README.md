@@ -118,6 +118,27 @@ python validate_data.py
 python -m unittest discover -s tests -t .
 ```
 
+Pure data tests and native grant ownership validation live in this repository.
+They use only the Python standard library and need neither Archipelago nor a
+client checkout. CI also runs them with `python -I` to exclude consumer import
+paths. `validate_data.py` checks duplicate native grant targets across all grant
+types, secondary fields and progressive stages. The exact-owner exception list
+in `unlock_overlap_exceptions.json` is empty; future entries require a reason and
+evidence, and stale exceptions fail validation. See [the ownership and migration
+notes](docs/grant_ownership.md) for scope and coverage.
+
+Optional export audits use explicit inputs, with no machine-specific default
+paths: set `GK_NATIVE_EXPORTS` to the raw GameData JSON directory,
+`GK_FLOWGRAPH_DUMP_DIR` to the FlowGraph exports, and/or
+`GK_TECHNOLOGY_ACTIONS_REPORT` to the technology-action report. A supplied invalid
+path fails instead of silently skipping the audit.
+
+Shared Data validates its own data. Each consumer selects its revision through
+its Git submodule pin and tests its processing of those definitions. APWorld
+model, rule, reachability and slot-data tests remain in the APWorld; actual
+delivery and receipt-state tests remain in the client. This validation/test
+migration changes no runtime data and keeps data version 28.
+
 Pull requests compare against their base branch and reject runtime data changes
 that do not increase `data_version`.
 
